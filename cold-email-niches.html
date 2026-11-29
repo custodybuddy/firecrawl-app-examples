@@ -3,25 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cold Email Niche Dashboard</title>
+<title>Ontario Cold Email Niches</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--text:#14181f;--muted:#5b6574;--line:#e3e6eb;--accent:#2557d6;--maps:#1b8a5a;--li:#2557d6;--bar:#2557d6}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c25;--text:#e8ebf0;--muted:#98a2b3;--line:#2a303c;--accent:#7aa2ff;--maps:#4cc790;--li:#7aa2ff;--bar:#7aa2ff}}
+:root{--bg:#f6f7f9;--card:#fff;--text:#14181f;--muted:#5b6574;--line:#e3e6eb;--accent:#2557d6;--maps:#1b8a5a;--li:#2557d6;--bar:#2557d6;--warn:#b45309}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c25;--text:#e8ebf0;--muted:#98a2b3;--line:#2a303c;--accent:#7aa2ff;--maps:#4cc790;--li:#7aa2ff;--bar:#7aa2ff;--warn:#f0a35e}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 16px}
 .wrap{max-width:1180px;margin:0 auto}
 h1{font-size:26px;margin:0 0 4px}
 .sub{color:var(--muted);margin:0 0 20px}
-.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;color:var(--muted);font-size:13px;margin-bottom:24px}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;color:var(--muted);font-size:13px;margin-bottom:14px}
+.note.warn{border-left-color:var(--warn)}
+.note b{color:var(--text)}
 h2{font-size:18px;margin:28px 0 10px}
 .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
-table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+table{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;white-space:nowrap;user-select:none}
 th:hover{color:var(--text)}
 tr:last-child td{border-bottom:0}
 .tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid currentColor}
 .tag.maps{color:var(--maps)}.tag.li{color:var(--li)}
+.src{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.est{color:var(--warn)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 .card h3{margin:0 0 2px;font-size:17px}
@@ -37,40 +41,46 @@ ul{margin:0;padding-left:18px}
 </head>
 <body>
 <div class="wrap">
-<h1>Cold Email Niche Dashboard</h1>
-<p class="sub">10 North American niches ranked for a first-client agency: deal size, market size, reachability, urgency.</p>
-<div class="note"><b>Read this first:</b> contact counts and LTVs are directional estimates from public industry/Census-style counts and typical agency retainers, not scraped data. Validate each niche with a 200-lead Google Maps / LinkedIn pull before committing. "Agency LTV" = what you earn from one client (retainer × ~12&ndash;18 months). Lead value = what one new customer is worth to the client.</div>
+<h1>Ontario Cold Email Niches</h1>
+<p class="sub">10 niches re-scoped to Ontario, Canada. Counts anchored to Statistics Canada / ISED Canadian Industry Statistics (employer businesses).</p>
+
+<div class="note warn"><b>Reality check:</b> no single Ontario niche reaches 20k reachable businesses. The largest verified pools are about 8k (dental, accounting). That is still enough for year-round campaigns segmented by city (GTA, Ottawa, Hamilton, London, KW, Windsor), but for 20k+ volume, <b>bundle adjacent niches</b>: HVAC/plumbing + electrical + roofing + remodellers is roughly <b>18–25k</b> Ontario employers on the Google Maps "home services" list.</div>
+<div class="note"><b>How to read the numbers:</b> "Employers" = businesses with 1+ employees (StatCan/ISED, latest release) &mdash; your realistic reachable list. "Total" adds non-employers/indeterminate (mostly sole proprietors and dormant shells). Rows tagged <span class="est"><b>est.</b></span> are subsets of a broader NAICS code that StatCan doesn't break out, so those are my estimates. LTVs are CAD agency lifetime value (retainer × ~12&ndash;18 months), adjusted down for Ontario SMB budgets. Verify with a 200-lead Google Maps / LinkedIn pull before committing.</div>
 
 <h2>Summary table <small style="color:var(--muted);font-weight:400">(click a header to sort)</small></h2>
 <div class="tablewrap"><table id="tbl"><thead><tr>
-<th data-k="rank">#</th><th data-k="name">Niche</th><th data-k="contacts">Est. contacts (NA)</th><th data-k="source">Best source</th><th data-k="ltv">Agency LTV</th><th>Top pain points</th><th>Beginner service to pitch</th>
+<th data-k="rank">#</th><th data-k="name">Niche</th><th data-k="contacts">Reachable (Ontario)</th><th data-k="source">Best source</th><th data-k="ltv">Agency LTV (CAD)</th><th>Top pain points</th><th>Beginner service to pitch</th>
 </tr></thead><tbody></tbody></table></div>
 
-<h2>Addressable market size</h2>
+<h2>Reachable Ontario businesses</h2>
 <div id="bars" class="card"></div>
 
 <h2>Niche cards</h2>
 <div class="grid" id="cards"></div>
+
+<h2>Sources</h2>
+<div class="note">Statistics Canada, <i>Canadian Business Counts, June 2026</i> (Ontario: 511,212 employer businesses). ISED Canadian Industry Statistics, NAICS 2361, 2381, 2382, 5242, 5411, 5412, 5415, 5617 and 6212. RCDSO: Ontario has over 7,000 dental clinics.</div>
 </div>
 
 <script>
 const N=[
-{name:"Roofing contractors",contacts:[55000,70000],source:"Google Maps",ltv:[30000,60000],leadValue:"$9k–$25k per job",pains:["Storm/seasonal lead droughts; lead-aggregator costs ($100–$300/lead, shared)","Slow follow-up loses jobs to first responder"],service:"Google Local Services + PPC lead gen, bundled with missed-call text-back",score:96},
-{name:"HVAC companies",contacts:[100000,130000],source:"Google Maps",ltv:[30000,60000],leadValue:"$7k–$15k install; $10k+ lifetime w/ service plans",pains:["Feast/famine seasons; peak-season missed calls","Rising ad costs, weak maintenance-plan upsell"],service:"Local SEO + LSA/PPC; AI call answering & booking",score:95},
-{name:"Plumbing & electrical",contacts:[110000,150000],source:"Google Maps",ltv:[24000,48000],leadValue:"$500–$15k; repeat customers",pains:["Emergency calls go to competitors if unanswered","Dependence on Angi/Thumbtack"],service:"AI missed-call/after-hours answering + Google Ads",score:92},
-{name:"Home remodeling / GCs (kitchen, bath, additions)",contacts:[90000,140000],source:"Google Maps",ltv:[36000,72000],leadValue:"$25k–$100k per project",pains:["Lead quality: tire-kickers and price shoppers","Long sales cycle, no nurture system"],service:"SEO + Meta/Google lead gen with lead-qualification automation",score:90},
-{name:"Dental practices (implants / ortho / cosmetic)",contacts:[110000,140000],source:"Google Maps",ltv:[36000,72000],leadValue:"$3k–$25k per case; $8k+ lifetime patient",pains:["Empty high-value chairs (implants, Invisalign)","Front desk misses calls; no-shows"],service:"Paid ads for implant/ortho cases + AI reactivation & booking",score:93},
-{name:"Personal injury law firms",contacts:[30000,45000],source:"LinkedIn + Google Maps",ltv:[48000,120000],leadValue:"$15k–$100k+ fee per case",pains:["Cost per signed case rising; mass-tort competition","Intake slow outside business hours"],service:"Local SEO + Google Ads, plus 24/7 AI intake",score:88},
-{name:"Commercial cleaning / janitorial",contacts:[60000,90000],source:"Google Maps",ltv:[30000,60000],leadValue:"$24k–$120k per contract/yr",pains:["Few B2B leads; reliance on referrals and bids","High churn replaces revenue constantly"],service:"B2B outbound lead gen (cold email to property managers/offices)",score:85},
-{name:"MSPs / IT service providers",contacts:[30000,45000],source:"LinkedIn",ltv:[48000,96000],leadValue:"$2k–$10k MRR per client",pains:["Pipeline depends on referrals; can't scale sales","Hiring techs but no growth engine"],service:"Outbound appointment setting (cold email + LinkedIn)",score:86},
-{name:"Accounting / CPA / bookkeeping firms",contacts:[60000,80000],source:"LinkedIn + Google Maps",ltv:[30000,60000],leadValue:"$3k–$25k per client/yr",pains:["Manual document chasing and onboarding","Tax-season crunch; weak off-season lead flow"],service:"AI workflow automation (intake, doc collection) + local SEO",score:84},
-{name:"Independent insurance agencies",contacts:[35000,45000],source:"LinkedIn + Google Maps",ltv:[30000,60000],leadValue:"$1k–$5k/yr per household; long retention",pains:["Lead costs rising; carriers tightening","Policy renewals/cross-sell handled manually"],service:"Lead gen + automated renewal/cross-sell follow-up",score:82}
+{name:"Dental practices (implants / ortho / cosmetic)",contacts:[7000,7900],est:false,stat:"NAICS 6212: 7,872 employers / 14,623 total; RCDSO: 7,000+ clinics",source:"Google Maps",ltv:[27000,54000],leadValue:"$3k–$20k per case; $8k+ lifetime patient",pains:["Empty high-value chairs (implants, Invisalign)","Front desk misses calls; no-shows"],service:"Paid ads for implant/ortho cases + AI reactivation & booking",score:94},
+{name:"HVAC & plumbing contractors",contacts:[6000,8000],est:true,stat:"Derived from NAICS 2382 building equipment: 13,218 employers / 26,237 total",source:"Google Maps",ltv:[27000,54000],leadValue:"$7k–$15k install; $10k+ w/ service plans",pains:["Feast/famine seasons; peak-season missed calls","Rising ad costs; weak maintenance-plan upsell"],service:"Local SEO + Google LSA/PPC; AI call answering & booking",score:92},
+{name:"Residential builders & remodellers (kitchen, bath, additions)",contacts:[6000,9000],est:true,stat:"NAICS 2361 residential building: 13,606 employers / 48,083 total (incl. new-home builders)",source:"Google Maps",ltv:[32000,65000],leadValue:"$25k–$100k per project",pains:["Lead quality: tire-kickers and price shoppers","Long sales cycle, no nurture system"],service:"SEO + Meta/Google lead gen with lead-qualification automation",score:90},
+{name:"Accounting / tax / bookkeeping firms",contacts:[7500,8400],est:false,stat:"NAICS 5412: 8,349 employers / 23,842 total",source:"LinkedIn + Google Maps",ltv:[27000,54000],leadValue:"$3k–$20k per client/yr",pains:["Manual document chasing and onboarding","Tax-season crunch; weak off-season lead flow"],service:"AI workflow automation (intake, doc collection) + local SEO",score:87},
+{name:"Law firms (personal injury, family, immigration)",contacts:[1000,1500],est:true,stat:"NAICS 5411 legal services: 9,601 employers / 22,810 total; PI-focused firms are a subset",source:"LinkedIn + Google Maps",ltv:[42000,100000],leadValue:"$10k–$80k fee per case",pains:["Cost per signed case rising; heavy competition in Toronto/GTA","Intake slow outside business hours"],service:"Local SEO + Google Ads, plus 24/7 AI intake",score:86},
+{name:"Electrical contractors",contacts:[4500,6000],est:true,stat:"Derived from NAICS 2382 building equipment: 13,218 employers",source:"Google Maps",ltv:[22000,45000],leadValue:"$500–$15k; repeat commercial work",pains:["Emergency calls go to competitors if unanswered","Dependence on lead aggregators"],service:"AI missed-call/after-hours answering + Google Ads",score:85},
+{name:"MSPs / IT service providers",contacts:[3000,5000],est:true,stat:"NAICS 5415 computer systems design: 22,833 employers / 65,328 total (mostly freelancers and dev shops; MSPs a subset)",source:"LinkedIn",ltv:[42000,85000],leadValue:"$2k–$10k MRR per client",pains:["Pipeline depends on referrals; can't scale sales","Hiring techs but no growth engine"],service:"Outbound appointment setting (cold email + LinkedIn)",score:83},
+{name:"Commercial cleaning / janitorial",contacts:[3500,5000],est:true,stat:"Derived from NAICS 5617 services to buildings: 10,713 employers / 29,869 total (incl. landscaping, pest control)",source:"Google Maps",ltv:[27000,54000],leadValue:"$24k–$100k per contract/yr",pains:["Few B2B leads; reliance on referrals and bids","High churn replaces revenue constantly"],service:"B2B outbound lead gen (cold email to property managers/offices)",score:80},
+{name:"Roofing contractors",contacts:[1500,2500],est:true,stat:"Subset of NAICS 2381 exterior contractors: 6,988 employers / 14,930 total",source:"Google Maps",ltv:[27000,54000],leadValue:"$9k–$25k per job",pains:["Storm/seasonal lead droughts; shared lead costs","Slow follow-up loses jobs to first responder"],service:"Google LSA/PPC + missed-call text-back",score:78},
+{name:"Insurance agencies & brokerages",contacts:[3500,4000],est:false,stat:"NAICS 5242: 4,029 employers / 14,261 total",source:"LinkedIn + Google Maps",ltv:[27000,54000],leadValue:"$1k–$5k/yr per household; long retention",pains:["Lead costs rising; carriers tightening","Renewals/cross-sell handled manually"],service:"Lead gen + automated renewal/cross-sell follow-up",score:76}
 ];
 N.sort((a,b)=>b.score-a.score);N.forEach((n,i)=>n.rank=i+1);
-const f=v=>v>=1000?(v/1000)+"k":v, $=s=>document.querySelector(s);
+const f=v=>v>=1000?(v/1000).toFixed(v%1000?1:0).replace(/\.0$/,"")+"k":v, $=s=>document.querySelector(s);
 const range=(a,p="")=>p+f(a[0])+"–"+p+f(a[1]);
 const tag=s=>`<span class="tag ${s.startsWith("Google")?"maps":"li"}">${s}</span>`;
-function row(n){return `<tr><td>${n.rank}</td><td><b>${n.name}</b></td><td>${range(n.contacts)}</td><td>${tag(n.source)}</td><td>${range(n.ltv,"$")}</td><td>${n.pains.map(p=>"• "+p).join("<br>")}</td><td>${n.service}</td></tr>`}
+const cnt=n=>range(n.contacts)+(n.est?' <span class="est">est.</span>':'');
+function row(n){return `<tr><td>${n.rank}</td><td><b>${n.name}</b></td><td>${cnt(n)}<span class="src">${n.stat}</span></td><td>${tag(n.source)}</td><td>${range(n.ltv,"$")}</td><td>${n.pains.map(p=>"• "+p).join("<br>")}</td><td>${n.service}</td></tr>`}
 let state={k:"rank",d:1};
 function render(){
  const d=[...N].sort((a,b)=>{const x=a[state.k],y=b[state.k];const v=Array.isArray(x)?x[0]-y[0]:typeof x==="string"?x.localeCompare(y):x-y;return v*state.d});
@@ -79,9 +89,9 @@ function render(){
 document.querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{const k=th.dataset.k;state=state.k===k?{k,d:-state.d}:{k,d:k==="rank"||k==="name"||k==="source"?1:-1};render()});
 render();
 const max=Math.max(...N.map(n=>n.contacts[1]));
-$("#bars").innerHTML=N.map(n=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${n.name}</span><span style="color:var(--muted)">${range(n.contacts)}</span></div><div class="bar"><i style="width:${n.contacts[1]/max*100}%"></i></div></div>`).join("");
+$("#bars").innerHTML=N.map(n=>`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${n.name}</span><span style="color:var(--muted)">${cnt(n)}</span></div><div class="bar"><i style="width:${n.contacts[1]/max*100}%"></i></div></div>`).join("");
 $("#cards").innerHTML=N.map(n=>`<div class="card"><span class="score" title="Fit score">${n.score}</span><div class="rank">#${n.rank}</div><h3>${n.name}</h3>
-<dl class="kv"><dt>Contacts</dt><dd>${range(n.contacts)}</dd><dt>Lead source</dt><dd>${tag(n.source)}</dd><dt>Agency LTV</dt><dd>${range(n.ltv,"$")}</dd><dt>Client lead value</dt><dd>${n.leadValue}</dd><dt>Pain points</dt><dd><ul>${n.pains.map(p=>`<li>${p}</li>`).join("")}</ul></dd><dt>Pitch</dt><dd>${n.service}</dd></dl></div>`).join("");
+<dl class="kv"><dt>Reachable</dt><dd>${cnt(n)}<span class="src">${n.stat}</span></dd><dt>Lead source</dt><dd>${tag(n.source)}</dd><dt>Agency LTV</dt><dd>${range(n.ltv,"$")} CAD</dd><dt>Client lead value</dt><dd>${n.leadValue}</dd><dt>Pain points</dt><dd><ul>${n.pains.map(p=>`<li>${p}</li>`).join("")}</ul></dd><dt>Pitch</dt><dd>${n.service}</dd></dl></div>`).join("");
 </script>
 </body>
 </html>
